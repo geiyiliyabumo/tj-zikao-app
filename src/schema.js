@@ -1,7 +1,11 @@
 export const SCHEMA_VERSION = 1
-export const APP_VERSION = '1.0.0'
+export const APP_VERSION = '1.0.1'
 export const REVIEW_INTERVALS_DAYS = [3, 14, 30]
 export const uid = () => crypto.randomUUID()
+export function parseSearchHint(raw) {
+  const m = /^([^：:]{1,8})[：:]\s*(.+)$/.exec(String(raw ?? '').trim())
+  return m ? { source: m[1].trim(), query: m[2].trim() } : { source: '', query: String(raw ?? '').trim() }
+}
 const pad = n => String(n).padStart(2, '0')
 export const toLocalDateStr = (d = new Date()) =>
   [d.getFullYear(), pad(d.getMonth()+1), pad(d.getDate())].join('-')

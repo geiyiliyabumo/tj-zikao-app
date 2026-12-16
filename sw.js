@@ -1,5 +1,5 @@
 const prefix = 'tj-study:' + self.registration.scope + ':'
-const cacheName = prefix + '1.0.0'
+const cacheName = prefix + '1.0.1'
 const assets = ['./','./index.html','./manifest.webmanifest','./icons/icon-192.png',
   './icons/icon-512.png','./src/styles.css','./src/app.js','./src/db.js',
   './src/schema.js','./src/seed-pack.js','./src/ai-export.js']

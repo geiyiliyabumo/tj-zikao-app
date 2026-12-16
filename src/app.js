@@ -1,6 +1,6 @@
 import * as m from './schema.js'
 import * as db from './db.js'
-import {createInitialState} from './seed-pack.js'
+import {createInitialState,getSeedPack} from './seed-pack.js'
 import {buildAiHandoffSummary} from './ai-export.js'
 
 const $=q=>document.querySelector(q)
@@ -238,7 +238,7 @@ function showRoute() {
     commit(s=>{m.addCustomStage(s,selected,newStageTitle.value.trim())}))))
 }
 
-async function copy(value,onSuccess) {
+async function copy(value,onSuccess,label='') {
   try {
     await navigator.clipboard.writeText(value)
   } catch {
@@ -253,7 +253,7 @@ async function copy(value,onSuccess) {
     box.scrollIntoView()
     return
   }
-  notice.textContent='已复制'
+  notice.textContent=label?'已复制：'+label:'已复制'
   return onSuccess?.()
 }
 function showNode(n) {
@@ -273,7 +273,11 @@ function showNode(n) {
     el('p',statuses[p.status]+(p.needsReverify?' · 标准已变，需复验':'')+
       (p.nextReviewDate?' · 复习 '+p.nextReviewDate:'')),
     card('掌握标准 · 勾选仅自检',...n.masteryCriteria.map(c=>el('label',field('checkbox'),c))),
-    fold('搜索词、收藏与个人笔记',...n.searchHints.map(h=>button('复制 · '+h,()=>copy(h))),
+    fold('搜索词、收藏与个人笔记',...n.searchHints.map(h=>{
+      const {source,query}=m.parseSearchHint(h)
+      const label=(source?'['+source+'] ':'')+query
+      return button('复制 · '+label,()=>copy(query,null,query))
+    }),
       ...p.userLinks.map((href,i)=>{
         const link=el('a',href)
         link.href=href
@@ -408,6 +412,18 @@ try {
   state=await db.load()
   empty=state===undefined
   if (empty) state=createInitialState()
+  else {
+    const seedPack=getSeedPack()
+    const installed=state.packs?.find(p=>p.packId===seedPack.packId)
+    if (installed && installed.packVersion!==seedPack.packVersion) {
+      try {
+        const draft=structuredClone(state)
+        m.mergeStudyPack(draft,seedPack)
+        await db.save(draft,false)
+        state=draft
+      } catch {}
+    }
+  }
   const check=m.validateBackupEnvelope(m.createBackupEnvelope(state))
   if (!check.ok) throw new Error(check.error)
   selected=state.week[weekday()]
