@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#185C56">
+  <title>津考伴 · 自考学习</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./src/styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <header><strong>津考伴</strong><small id="offline">正在准备离线资源</small></header>
+  <button hidden id="update">发现新版本，点此刷新</button>
+  <aside id="error" role="alert" hidden></aside>
+  <div id="notice" role="status"></div>
+  <main>正在读取本机学习记录…</main>
+  <nav aria-label="主导航"><button>今日</button><button>路线</button><button>数据与AI</button></nav>
+</body>
+</html>
