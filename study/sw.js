@@ -1,5 +1,5 @@
 // Only the app shell is cached. Local study data never goes into HTTP requests.
-const version='2.1.2'
+const version='2.2.0'
 const base=new URL(self.registration.scope)
 const url=path=>new URL(path,base).href
 const prefix='jkb-mobile:'+base.href+':'
